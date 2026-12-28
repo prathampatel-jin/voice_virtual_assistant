@@ -4,3 +4,5 @@ edge-tts
 wikipedia
 sounddevice
 pygame-ce
+google-genai
+python-dotenv
