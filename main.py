@@ -53,24 +53,25 @@ def main():
     print("Say 'exit' or 'stop' to quit.\n")
     speak_local("Voice assistant ready. How can I help you?")
 
+    history = []
     while True:
         user_text = listen_local()
-
         if not user_text:
             continue
 
         print(f"You: {user_text}")
-
         if any(word in user_text.lower() for word in ["exit", "quit", "stop", "goodbye"]):
             reply = "Goodbye!"
             print(f"Assistant: {reply}")
             speak_local(reply)
             break
 
-        reply = think(user_text)
-        print(f"Assistant: {reply}")
-        speak_local(reply)
+        reply = think(user_text, history=history)
+        history.append({"role": "user", "content": user_text})
+        history.append({"role": "assistant", "content": reply})
 
+        print(f"Assistant: {reply}")
+        speak_local(reply) 
 
 if __name__ == "__main__":
     main()

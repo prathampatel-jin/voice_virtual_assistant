@@ -44,13 +44,16 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 def handle_query(user_text: str):
+    # Pass existing history before adding the new message
+    prior_history = list(st.session_state.messages)
+
     st.session_state.messages.append({"role": "user", "content": user_text})
     with st.chat_message("user"):
         st.write(user_text)
 
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
-            reply_text = cached_think(user_text)
+            reply_text = think(user_text, history=prior_history)
         st.write(reply_text)
 
         if voice_enabled:
@@ -58,7 +61,7 @@ def handle_query(user_text: str):
             st.audio(audio_bytes, format="audio/mp3", autoplay=True)
 
     st.session_state.messages.append({"role": "assistant", "content": reply_text})
-
+    
 # Render chat history
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):

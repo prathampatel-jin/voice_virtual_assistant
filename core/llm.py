@@ -16,7 +16,7 @@ def _get_client():
             pass
     return genai.Client(api_key=api_key) if api_key else None
 
-def think(command: str) -> str:
+def think(command: str, history: list[dict] | None = None) -> str:
     text = command.lower().strip()
 
     if "time" in text:
@@ -31,10 +31,29 @@ def think(command: str) -> str:
     if client is None:
         return "Gemini API key is missing. Add GEMINI_API_KEY to your .env file or Streamlit Secrets."
 
+    # Build multi-turn conversation history (keep last 10 messages to stay fast and within limits)
+    contents = []
+    if history:
+        for msg in history[-10:]:
+            role = "model" if msg["role"] == "assistant" else "user"
+            contents.append(
+                types.Content(
+                    role=role,
+                    parts=[types.Part.from_text(text=msg["content"])],
+                )
+            )
+
+    contents.append(
+        types.Content(
+            role="user",
+            parts=[types.Part.from_text(text=command)],
+        )
+    )
+
     try:
         response = client.models.generate_content(
             model="gemini-3.5-flash",
-            contents=command,
+            contents=contents,
             config=types.GenerateContentConfig(
                 system_instruction=(
                     "You are a concise, helpful voice assistant. "
