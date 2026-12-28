@@ -1,10 +1,14 @@
 import asyncio
+import io
 import edge_tts
 
-async def _create_mp3(text: str, voice: str, filename: str):
+async def _synthesize_bytes(text: str, voice: str) -> bytes:
     communicate = edge_tts.Communicate(text, voice)
-    await communicate.save(filename)
+    audio_buffer = io.BytesIO()
+    async for chunk in communicate.stream():
+        if chunk["type"] == "audio":
+            audio_buffer.write(chunk["data"])
+    return audio_buffer.getvalue()
 
-def speak(text: str, voice: str = "en-IN-NeerjaNeural", filename: str = "reply.mp3") -> str:
-    asyncio.run(_create_mp3(text, voice, filename))
-    return filename
+def speak(text: str, voice: str = "en-IN-NeerjaNeural") -> bytes:
+    return asyncio.run(_synthesize_bytes(text, voice))
