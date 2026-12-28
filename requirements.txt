@@ -1,0 +1,6 @@
+streamlit
+SpeechRecognition
+edge-tts
+wikipedia
+sounddevice
+pygame-ce
