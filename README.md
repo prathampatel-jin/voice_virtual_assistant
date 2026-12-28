@@ -2,7 +2,7 @@
 
 A modular Python AI Voice Assistant with two ways to run: an interactive Streamlit web interface (`app.py`) and a hands-free desktop terminal mode (`main.py`). It captures microphone input, transcribes speech to text, processes commands and Wikipedia queries, and responds aloud with neural text-to-speech.
 
-> **Live Demo:** *(Paste your `.streamlit.app` link here after deploying on Streamlit Community Cloud)*
+> **Live Demo:** https://voicevirtualassistant-jin.streamlit.app/
 
 ## Features
 - **Dual Modes:** Run in your browser with Streamlit (`app.py`) or directly on your computer via the terminal (`main.py`).
